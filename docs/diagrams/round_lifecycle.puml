@@ -1,0 +1,41 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+
+title Round lifecycle (regular + pre-game test phase)
+
+start
+:Pre-game test phase active;
+:Players fetch input via /input;
+:Players submit via /submit;
+:Validate against precomputed expected result;
+if (submission valid?) then (yes)
+  :Mark player ready;
+else (no)
+  :Mark player unready;
+endif
+if (Start policy = auto-all-ready?) then (yes)
+  :Wait until all players ready;
+  :Start first live round automatically;
+else (no)
+  :Organizer starts first live round manually;
+endif
+
+repeat
+  :Players fetch personalized input;
+  :Players submit answers;
+  if (Correct submission?) then (yes)
+    :Declare winner;
+    :Assign forfeits to non-winners;
+  else (no)
+    :Keep round open until solved\nor organizer advances;
+  endif
+  if (Mode = Stress?) then (yes)
+    :10 second countdown -> auto-next-round;
+  else (no)
+    :Organizer advances manually;
+  endif
+repeat while (event continues?) is (yes)
+
+stop
+@enduml

@@ -1,0 +1,28 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+
+title Casual session flow
+
+start
+:Players join event;
+:Pre-game test phase using /input and /submit;
+if (Auto start when all ready?) then (yes)
+  :Wait for all ready;
+  :Start first round;
+else (no)
+  :Organizer starts first round;
+endif
+repeat
+  :Players fetch input/submit via own tooling;
+  :Winner determined;
+  :Forfeits for non-winners;
+  if (Stress mode?) then (yes)
+    :Auto next round after 10s;
+  else (no)
+    :Organizer starts next round;
+  endif
+repeat while (continue event?) is (yes)
+:Export JSON archive;
+stop
+@enduml
