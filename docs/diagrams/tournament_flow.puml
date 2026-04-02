@@ -1,0 +1,25 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+
+title MVP tournament flow
+
+start
+:Optional pre-game test round;
+if (Players > 8?) then (yes)
+  :Run starter phase for X problems;
+  :Per problem only first Y solvers score;
+  :Others forfeit;
+  while (Clear cutoff for top 8?) is (no)
+    :Eliminate players with no path to top 8;
+    :Run tie-break round for cutoff contenders only;
+  endwhile (yes)
+  :Ignore ties fully inside top 8 for seeding;
+endif
+:Seed top 8 bracket;
+:Quarterfinals;
+:Semifinals;
+:Final;
+:Declare overall winner;
+stop
+@enduml

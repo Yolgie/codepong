@@ -1,0 +1,38 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+
+actor Organizer
+actor Player
+actor Spectator
+
+rectangle "CodePong Web App" {
+  component "Player UI" as PUI
+  component "Organizer UI" as OUI
+  component "Spectator Standings Page" as SUI
+}
+
+rectangle "CodePong Backend (Ktor)" {
+  component "REST API + Game Engine" as API
+  component "Realtime Hub (WS/SSE)" as RT
+  component "Challenge Engine" as CE
+  collections "In-memory State\n(maps/lists)" as MEM
+  folder "Challenge Modules\n(single file/class + interface)" as CAT
+  file "Event Archive Export" as ARC
+}
+
+Organizer --> OUI : run event / recover secret on-demand
+Player --> PUI : join + read problem + view standings
+Player --> API : direct REST for /input and /submit
+Spectator --> SUI : watch rankings/bracket
+PUI --> API : event metadata / standings
+OUI --> API : REST
+SUI --> API : REST
+API --> RT : publish events
+RT --> PUI : updates
+RT --> OUI : updates
+API --> CE : generate input + validate output
+CE --> CAT : load markdown/examples\n+ generator + validator
+API --> MEM : read/write runtime state
+API --> ARC : write end-of-event archive
+@enduml
